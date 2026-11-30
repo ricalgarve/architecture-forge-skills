@@ -1,23 +1,89 @@
 ---
 name: vercel-composition-patterns
-description: Ajuda a fugir do boolean prop hell e usar padrões melhores de composição. (referência do guia Asimov Academy — aponta para o repositório oficial; não contém o conteúdo da skill)
+description:
+  React composition patterns that scale. Use when refactoring components with
+  boolean prop proliferation, building flexible component libraries, or
+  designing reusable APIs. Triggers on tasks involving compound components,
+  render props, context providers, or component architecture. Includes React 19
+  API changes.
+license: MIT
 metadata:
-  origin: "Asimov Academy - Guia: As 50 melhores Claude Skills (Rodrigo Tadewald, ago/2026), extraido de skills_asimov.pdf"
-  source: "https://github.com/vercel-labs/agent-skills/tree/main/skills/composition-patterns"
-  category: "frontend-ui-design"
-  confidence: "médio"
-  guide_number: "21/50"
+  author: vercel
+  version: '1.0.0'
 ---
 
-# Vercel Composition Patterns
+# React Composition Patterns
 
-Ajuda a fugir do boolean prop hell e usar padrões melhores de composição.
+Composition patterns for building flexible, maintainable React components. Avoid
+boolean prop proliferation by using compound components, lifting state, and
+composing internals. These patterns make codebases easier for both humans and AI
+agents to work with as they scale.
 
-**Repositório oficial (referência):** https://github.com/vercel-labs/agent-skills/tree/main/skills/composition-patterns
+## When to Apply
 
-**Categoria:** Frontend, UI e design · **Confiança no guia:** MÉDIO
+Reference these guidelines when:
 
-> Esta pasta é um apontador de referência, não uma cópia: o conteúdo completo
-> da skill vive no repositório externo acima. Antes de instalar, abra o link e
-> confira SKILL.md claro, exemplos concretos, manutenção recente, permissões e
-> se a skill resolve uma dor real.
+- Refactoring components with many boolean props
+- Building reusable component libraries
+- Designing flexible component APIs
+- Reviewing component architecture
+- Working with compound components or context providers
+
+## Rule Categories by Priority
+
+| Priority | Category                | Impact | Prefix          |
+| -------- | ----------------------- | ------ | --------------- |
+| 1        | Component Architecture  | HIGH   | `architecture-` |
+| 2        | State Management        | MEDIUM | `state-`        |
+| 3        | Implementation Patterns | MEDIUM | `patterns-`     |
+| 4        | React 19 APIs           | MEDIUM | `react19-`      |
+
+## Quick Reference
+
+### 1. Component Architecture (HIGH)
+
+- `architecture-avoid-boolean-props` - Don't add boolean props to customize
+  behavior; use composition
+- `architecture-compound-components` - Structure complex components with shared
+  context
+
+### 2. State Management (MEDIUM)
+
+- `state-decouple-implementation` - Provider is the only place that knows how
+  state is managed
+- `state-context-interface` - Define generic interface with state, actions, meta
+  for dependency injection
+- `state-lift-state` - Move state into provider components for sibling access
+
+### 3. Implementation Patterns (MEDIUM)
+
+- `patterns-explicit-variants` - Create explicit variant components instead of
+  boolean modes
+- `patterns-children-over-render-props` - Use children for composition instead
+  of renderX props
+
+### 4. React 19 APIs (MEDIUM)
+
+> **⚠️ React 19+ only.** Skip this section if using React 18 or earlier.
+
+- `react19-no-forwardref` - Don't use `forwardRef`; use `use()` instead of `useContext()`
+
+## How to Use
+
+Read individual rule files for detailed explanations and code examples:
+
+```
+rules/architecture-avoid-boolean-props.md
+rules/state-context-interface.md
+```
+
+Each rule file contains:
+
+- Brief explanation of why it matters
+- Incorrect code example with explanation
+- Correct code example with explanation
+- Additional context and references
+
+## Full Compiled Document
+
+For the complete guide with all rules expanded: `AGENTS.md`
