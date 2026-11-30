@@ -28,31 +28,26 @@ Na raiz do projeto que você deseja construir ou auditar:
 npx architecture-forge-skills install
 ```
 
-<details>
-<summary>Outras opções de instalação, atualização e remoção</summary>
+O instalador detecta as engines presentes, copia os skills para `.agents/skills/` (ou `.claude/skills/`, `.kiro/skills/`), injeta um bloco marcado preservando conteúdo existente em `AGENTS.md`/`CLAUDE.md`/`.cursorrules` e gera `.arc_forge/state.json` e `.arc_forge/manifest.json` com SHA-256 de cada arquivo criado.
+
+Flags úteis:
 
 ```bash
-# Instalação não-interativa para todas as engines detectadas
-npx architecture-forge-skills install --all
-
-# Engines específicas (ex.: codex, claude-code, cursor, antigravity)
+npx architecture-forge-skills install --all                     # sem perguntas: todas as engines detectadas
 npx architecture-forge-skills install --engine=codex,claude-code
-
-# Subconjunto específico de skills
 npx architecture-forge-skills install --skills=arc-guide,kb-clean-architecture,kb-design-patterns
-
-# Instalação direta via GitHub (alternativa ao npm)
-npx github:ricalgarve/architecture-forge-skills install
-
-# Manutenção
-npx architecture-forge-skills update      # atualiza apenas arquivos não editados por você
-npx architecture-forge-skills status      # mostra engines, versão e skills instalados
-npx architecture-forge-skills uninstall   # remove apenas o que o instalador criou
+npx github:ricalgarve/architecture-forge-skills install         # alternativa direta via GitHub
 ```
 
-</details>
+## Update e uninstall
 
-O instalador detecta as engines presentes, copia os skills para `.agents/skills/` (ou `.claude/skills/`, `.kiro/skills/`), injeta um bloco marcado preservando conteúdo existente em `AGENTS.md`/`CLAUDE.md`/`.cursorrules` e registra hashes SHA-256 em `.arc_forge/`.
+```bash
+npx architecture-forge-skills update      # sobrescreve apenas arquivos que você NÃO editou (avisa sobre o resto)
+npx architecture-forge-skills status      # o que está instalado e em qual versão
+npx architecture-forge-skills uninstall   # remove só o que o instalador criou
+```
+
+O `update` compara o SHA-256 atual de cada arquivo com `.arc_forge/manifest.json`: arquivo intacto é atualizado (inclusive novos arquivos em `references/`), e arquivo editado por você é **preservado** com aviso. Os blocos nos arquivos de entrada são delimitados por marcadores `<!-- architecture-forge:start -->` / `<!-- architecture-forge:end -->`, então `update` e `uninstall` nunca tocam no texto que você mesmo escreveu.
 
 ---
 
