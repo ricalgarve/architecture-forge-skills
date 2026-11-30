@@ -1,6 +1,6 @@
 {
   "name": "architecture-forge-skills",
-  "version": "0.2.2",
+  "version": "0.2.3",
   "description": "Suite de skills de arquitetura, design patterns, frontend (React/Next/Angular/HTML-jQuery), design systems, API contracts, security-by-design e disciplina de engenharia em Modo Dual (arc-guide + kb-*), com instalador multi-engine",
   "bin": {
     "arc_forge": "bin/arc_forge.js"
