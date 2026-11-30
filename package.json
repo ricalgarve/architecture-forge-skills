@@ -1,7 +1,7 @@
 {
   "name": "architecture-forge-skills",
-  "version": "0.1.0",
-  "description": "Suite de skills de arquitetura e design patterns em Modo Dual (kb-*): guiam a construção e refatoração de sistemas (de IA ou não) com blueprints e checklists, ou auditam em modo somente leitura com relatórios — com instalador multi-engine (Claude Code, Codex, Cursor, Vibe, Antigravity e outros)",
+  "version": "0.2.0",
+  "description": "Suite de skills de arquitetura, design patterns, frontend (React/Next/Angular/HTML-jQuery), design systems, API contracts, security-by-design e disciplina de engenharia em Modo Dual (arc-guide + kb-*), com instalador multi-engine",
   "bin": {
     "arc_forge": "bin/arc_forge.js"
   },
@@ -12,6 +12,15 @@
   "keywords": [
     "architecture",
     "design-patterns",
+    "frontend-architecture",
+    "angular",
+    "vanilla-js",
+    "jquery",
+    "python",
+    "design-systems",
+    "api-design",
+    "security-by-design",
+    "tdd",
     "skills",
     "agents",
     "audit",
@@ -32,6 +41,15 @@
     "NOTICE.md"
   ],
   "license": "MIT",
+  "author": "Richard",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ricalgarve/architecture-forge-skills.git"
+  },
+  "homepage": "https://github.com/ricalgarve/architecture-forge-skills#readme",
+  "bugs": {
+    "url": "https://github.com/ricalgarve/architecture-forge-skills/issues"
+  },
   "engines": {
     "node": ">=18.17.0"
   }

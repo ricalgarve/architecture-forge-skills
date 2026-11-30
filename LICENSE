@@ -22,10 +22,12 @@ SOFTWARE.
 
 ---
 
-NOTA DE ATRIBUIÇÃO: A licença MIT acima cobre a estrutura, o formato e a
-redação original dos skills desta suíte. Os princípios, práticas e heurísticas
-avaliados pelos skills derivam de obras técnicas de terceiros e estão
-atribuídos obra a obra no frontmatter de cada SKILL.md (metadata.source),
-nas citações "Autor, cap. X" ao longo dos textos e no NOTICE.md. Essas obras
-permanecem protegidas por seus respectivos direitos autorais; este repositório
-distribui conhecimento destilado e transformado, não o conteúdo das obras.
+NOTA DE ATRIBUIÇÃO: A licença MIT acima cobre o instalador, a estrutura, o
+formato, os blueprints canônicos e a redação original dos skills desta suíte.
+Os princípios, práticas e heurísticas avaliados pelos skills derivam:
+1. De obras técnicas de terceiros (permanecem protegidas por seus respectivos
+   direitos autorais; este repositório distribui apenas conhecimento destilado e
+   atribuído obra a obra em metadata.source e em NOTICE.md); e
+2. De projetos e skills open-source sob licenças permissivas (MIT e Apache-2.0)
+   consolidados em redação original em PT-BR e devidamente atribuídos no
+   NOTICE.md e no frontmatter (metadata.source) de cada SKILL.md.

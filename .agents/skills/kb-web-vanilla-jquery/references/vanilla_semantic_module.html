@@ -1,0 +1,123 @@
+<!doctype html>
+<!-- Referência Canônica: HTML5 Semântico + ES Module (Vanilla JS) + Estado em Memória + Anti-XSS (<template> + textContent) -->
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Catálogo Modular Sem Framework</title>
+  <style>
+    .catalog-card { border: 1px solid #cbd5e1; border-radius: 0.5rem; padding: 1rem; margin-block: 0.5rem; }
+    .is-hidden { display: none; }
+  </style>
+</head>
+<body>
+  <main data-module="catalog" data-endpoint="/api/items">
+    <h1>Catálogo</h1>
+    <form data-role="filter-form">
+      <label for="q">Buscar item</label>
+      <input id="q" name="q" type="search" data-role="query-input" />
+      <button type="submit">Filtrar</button>
+    </form>
+
+    <p role="status" aria-live="polite" data-role="status-msg"></p>
+    <ul data-role="list"></ul>
+
+    <template data-role="item-template">
+      <li class="catalog-card">
+        <strong data-field="name"></strong>
+        <button type="button" data-action="inspect">Detalhes</button>
+      </li>
+    </template>
+
+    <dialog data-role="detail-dialog" aria-labelledby="dialog-title">
+      <h2 id="dialog-title" data-field="dialog-title"></h2>
+      <p data-field="dialog-desc"></p>
+      <button type="button" data-action="close-dialog">Fechar</button>
+    </dialog>
+  </main>
+
+  <script type="module">
+    function initCatalogModule(root) {
+      if (!root) return () => {};
+      const state = { items: [], loading: false };
+      let activeController = null;
+
+      const listEl = root.querySelector('[data-role="list"]');
+      const statusEl = root.querySelector('[data-role="status-msg"]');
+      const tpl = root.querySelector('[data-role="item-template"]');
+      const dialog = root.querySelector('[data-role="detail-dialog"]');
+
+      const render = () => {
+        statusEl.textContent = state.loading
+          ? "Carregando itens..."
+          : state.items.length === 0
+            ? "Nenhum item encontrado."
+            : `${state.items.length} item(ns) encontrado(s).`;
+
+        listEl.replaceChildren();
+        const frag = document.createDocumentFragment();
+        for (const item of state.items) {
+          const node = tpl.content.cloneNode(true);
+          // Seguro contra DOM XSS: apenas textContent, nunca innerHTML
+          node.querySelector('[data-field="name"]').textContent = item.name;
+          node.querySelector('[data-action="inspect"]').dataset.itemId = item.id;
+          frag.appendChild(node);
+        }
+        listEl.appendChild(frag);
+      };
+
+      const fetchItems = async (query) => {
+        activeController?.abort();
+        activeController = new AbortController();
+        state.loading = true;
+        render();
+        try {
+          const url = new URL(root.dataset.endpoint, window.location.origin);
+          if (query) url.searchParams.set("q", query);
+          const res = await fetch(url, { signal: activeController.signal });
+          if (!res.ok) throw new Error("Falha HTTP");
+          state.items = await res.json();
+        } catch (err) {
+          if (err.name !== "AbortError") {
+            statusEl.textContent = "Não foi possível carregar o catálogo.";
+          }
+        } finally {
+          state.loading = false;
+          render();
+        }
+      };
+
+      const onSubmit = (e) => {
+        e.preventDefault();
+        const q = root.querySelector('[data-role="query-input"]').value.trim();
+        void fetchItems(q);
+      };
+
+      const onClick = (e) => {
+        const trigger = e.target.closest("[data-action]");
+        if (!trigger || !root.contains(trigger)) return;
+        if (trigger.dataset.action === "inspect") {
+          const found = state.items.find((i) => i.id === trigger.dataset.itemId);
+          if (!found) return;
+          dialog.querySelector('[data-field="dialog-title"]').textContent = found.name;
+          dialog.querySelector('[data-field="dialog-desc"]').textContent = found.summary ?? "";
+          dialog.showModal();
+        } else if (trigger.dataset.action === "close-dialog") {
+          dialog.close();
+        }
+      };
+
+      root.addEventListener("submit", onSubmit);
+      root.addEventListener("click", onClick);
+
+      return () => {
+        activeController?.abort();
+        root.removeEventListener("submit", onSubmit);
+        root.removeEventListener("click", onClick);
+      };
+    }
+
+    initCatalogModule(document.querySelector('[data-module="catalog"]'));
+  </script>
+</body>
+</html>

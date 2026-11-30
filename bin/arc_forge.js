@@ -31,7 +31,7 @@ const help = `
 
   Fluxo de uso após instalar:
     1. Abra o projeto no seu agente de IA (Claude Code, Codex, Cursor, Vibe, Antigravity...)
-    2. Digite o skill orquestrador da suíte para construir ou auditar, ou um skill específico (ex.: "kb-clean-architecture")
+    2. Digite "arc-guide" para construir ou auditar com orquestração, ou um skill específico (ex.: "kb-clean-architecture")
     3. Modo Construção: os skills guiam a implementação; Modo Auditoria: somente leitura, relatórios em <skill>-report/audit.md
 
   Documentação: README.md

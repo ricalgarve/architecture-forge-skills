@@ -1,0 +1,82 @@
+/* Referência Canônica: Design Tokens em 3 Camadas (Primitive -> Semantic -> Component) + A11y Focus & Motion */
+/* Baseado em nextlevelbuilder/ui-ux-pro-max-skill (design-system — MIT) e vercel-labs/agent-skills (web-design-guidelines — MIT). */
+
+/* === 1. Primitive Tokens (Valores brutos — nunca referenciados direto na UI) === */
+:root {
+  --raw-neutral-0: #ffffff;
+  --raw-neutral-50: #f8fafc;
+  --raw-neutral-200: #e2e8f0;
+  --raw-neutral-700: #334155;
+  --raw-neutral-950: #0f172a;
+  --raw-blue-600: #2563eb;
+  --raw-blue-700: #1d4ed8;
+  --raw-red-600: #dc2626;
+  --raw-space-2: 0.5rem;
+  --raw-space-3: 0.75rem;
+  --raw-space-4: 1rem;
+  --raw-radius-md: 0.5rem;
+}
+
+/* === 2. Semantic Tokens (Intenção de uso — suportam Light/Dark sem alterar componentes) === */
+:root {
+  --surface-page: var(--raw-neutral-50);
+  --surface-card: var(--raw-neutral-0);
+  --text-primary: var(--raw-neutral-950);
+  --text-secondary: var(--raw-neutral-700);
+  --border-subtle: var(--raw-neutral-200);
+  --action-primary: var(--raw-blue-600);
+  --action-primary-hover: var(--raw-blue-700);
+  --action-primary-fg: var(--raw-neutral-0);
+  --status-danger: var(--raw-red-600);
+  --focus-ring: var(--raw-blue-600);
+}
+
+[data-theme="dark"] {
+  --surface-page: var(--raw-neutral-950);
+  --surface-card: #1e293b;
+  --text-primary: var(--raw-neutral-50);
+  --text-secondary: #cbd5e1;
+  --border-subtle: #334155;
+}
+
+/* === 3. Component Tokens === */
+:root {
+  --btn-primary-bg: var(--action-primary);
+  --btn-primary-bg-hover: var(--action-primary-hover);
+  --btn-primary-fg: var(--action-primary-fg);
+  --btn-padding-y: var(--raw-space-2);
+  --btn-padding-x: var(--raw-space-4);
+  --btn-radius: var(--raw-radius-md);
+}
+
+.af-button {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--raw-space-2);
+  padding: var(--btn-padding-y) var(--btn-padding-x);
+  border-radius: var(--btn-radius);
+  background: var(--btn-primary-bg);
+  color: var(--btn-primary-fg);
+  border: 1px solid transparent;
+  transition: transform 150ms ease, background-color 150ms ease;
+}
+
+.af-button:hover:not(:disabled) {
+  background: var(--btn-primary-bg-hover);
+}
+
+.af-button:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+.af-button:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .af-button {
+    transition: none;
+  }
+}

@@ -4,7 +4,7 @@
 // os cenários contra ele — validando o motor do instalador de ponta a ponta.
 // Uso: node scripts/test-installer.mjs
 import { execFileSync } from 'child_process';
-import { mkdtempSync, existsSync, readFileSync, writeFileSync, rmSync, mkdirSync, cpSync } from 'fs';
+import { mkdtempSync, existsSync, readFileSync, writeFileSync, rmSync, mkdirSync, cpSync, readdirSync, statSync } from 'fs';
 import { join, dirname } from 'path';
 import { tmpdir } from 'os';
 import { fileURLToPath } from 'url';
@@ -128,6 +128,79 @@ try {
   writeFileSync(join(p3, '.agents/skills/outra-suite/SKILL.md'), '---\nname: outra-suite\n---\n');
   execFileSync(process.execPath, [pkgBin, 'install', '--all', '--target=' + p3], { encoding: 'utf8' });
   check(existsSync(join(p3, '.agents/skills/outra-suite/SKILL.md')), 'skill de terceiros não é tocado');
+
+  // Cenário 6: Validação da Suíte Real Publicada em .agents/skills/
+  const expectedSkills = [
+    'arc-guide',
+    'kb-angular-architecture',
+    'kb-api-contracts',
+    'kb-architect-decisions',
+    'kb-architecture-styles',
+    'kb-clean-architecture',
+    'kb-clean-code-craft',
+    'kb-design-patterns',
+    'kb-distributed-tradeoffs',
+    'kb-engineering-discipline',
+    'kb-enterprise-patterns',
+    'kb-frontend-architecture',
+    'kb-module-design',
+    'kb-security-by-design',
+    'kb-ui-design-systems',
+    'kb-web-vanilla-jquery',
+  ].sort();
+
+  const realSkillsDir = join(pkgRoot, '.agents/skills');
+  const actualEntries = readdirSync(realSkillsDir).sort();
+  check(JSON.stringify(actualEntries) === JSON.stringify(expectedSkills), 'exatamente as 16 skills esperadas em .agents/skills (sem .gitkeep)');
+  check(!existsSync(join(pkgRoot, 'algumas-skills')), 'pasta temporária algumas-skills removida');
+
+  for (const skillName of expectedSkills) {
+    const skillDir = join(realSkillsDir, skillName);
+    const skillMdPath = join(skillDir, 'SKILL.md');
+    check(existsSync(skillMdPath), `${skillName}/SKILL.md existe`);
+    const content = readFileSync(skillMdPath, 'utf8');
+    const fmMatch = content.match(/^---\r?\n([\s\S]*?)\r?\n---/);
+    check(Boolean(fmMatch), `${skillName}: frontmatter YAML válido`);
+    const fm = fmMatch ? fmMatch[1] : '';
+    check(new RegExp(`^name:\\s*${skillName}\\s*$`, 'm').test(fm), `${skillName}: frontmatter name corresponde à pasta`);
+    check(/^description:\s*.+/m.test(fm), `${skillName}: frontmatter possui description`);
+    check(/^license:\s*MIT\s*$/m.test(fm), `${skillName}: frontmatter possui license: MIT`);
+    check(/^\s+source:\s*.+/m.test(fm), `${skillName}: frontmatter possui metadata.source`);
+    check(/^\s+mode:\s*"?dual-build-and-audit"?\s*$/m.test(fm), `${skillName}: frontmatter possui mode dual-build-and-audit`);
+
+    for (const sec of ['Modo Construção', 'Modo Auditoria', 'Checklist de avaliação', 'Anti-padrões']) {
+      check(content.includes(sec), `${skillName}: contém seção "${sec}"`);
+    }
+
+    const refMatches = [...content.matchAll(/\(references\/([^)]+)\)/g)];
+    check(refMatches.length > 0, `${skillName}: referencia pelo menos 1 blueprint em references/`);
+    for (const m of refMatches) {
+      const refAbs = join(skillDir, 'references', m[1]);
+      check(existsSync(refAbs) && statSync(refAbs).size > 0, `${skillName}: referência ${m[1]} existe e não está vazia`);
+    }
+  }
+
+  // Instalação real com pkgRoot (install --all -> status -> uninstall --yes)
+  const pReal = join(tmp, 'proj-real');
+  mkdirSync(join(pReal, '.claude'), { recursive: true });
+  writeFileSync(join(pReal, 'AGENTS.md'), '# Projeto real de teste\n');
+  const outRealInstall = execFileSync(process.execPath, [aieBin, 'install', '--all', '--target=' + pReal], { encoding: 'utf8' });
+  check(outRealInstall.includes('32 de 16') || outRealInstall.includes('16 de 16'), 'install --all real copia todas as 16 skills');
+  check(existsSync(join(pReal, '.agents/skills/arc-guide/SKILL.md')), 'arc-guide instalado em .agents/skills');
+  check(existsSync(join(pReal, '.claude/skills/arc-guide/SKILL.md')), 'arc-guide instalado em .claude/skills');
+  check(existsSync(join(pReal, '.agents/skills/kb-frontend-architecture/references/compound_component_di.tsx')), 'blueprint de frontend instalado');
+  check(existsSync(join(pReal, '.agents/skills/kb-angular-architecture/references/angular_standalone_signals_di.ts')), 'blueprint de Angular instalado');
+  check(existsSync(join(pReal, '.agents/skills/kb-web-vanilla-jquery/references/vanilla_semantic_module.html')), 'blueprint de HTML/Vanilla/jQuery instalado');
+  check(existsSync(join(pReal, '.agents/skills/kb-ui-design-systems/references/ui_styles_and_layouts.css')), 'blueprint de estilos e layouts UI instalado');
+  check(existsSync(join(pReal, '.claude/skills/kb-security-by-design/references/trust_boundary_guard.ts')), 'blueprint de segurança instalado em .claude/skills');
+
+  const outRealStatus = execFileSync(process.execPath, [aieBin, 'status', '--target=' + pReal], { encoding: 'utf8' });
+  check(outRealStatus.includes('Skills (16):'), 'status real reporta 16 skills');
+
+  execFileSync(process.execPath, [aieBin, 'uninstall', '--yes', '--target=' + pReal], { encoding: 'utf8' });
+  check(!existsSync(join(pReal, '.agents/skills/arc-guide')), 'uninstall real remove arc-guide de .agents/skills');
+  check(!existsSync(join(pReal, '.claude/skills/arc-guide')), 'uninstall real remove arc-guide de .claude/skills');
+  check(!existsSync(join(pReal, '.arc_forge')), 'uninstall real remove .arc_forge');
 } finally {
   rmSync(tmp, { recursive: true, force: true });
 }
