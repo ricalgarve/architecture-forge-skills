@@ -1,0 +1,38 @@
+{
+  "name": "architecture-forge-skills",
+  "version": "0.1.0",
+  "description": "Suite de skills de arquitetura e design patterns em Modo Dual (kb-*): guiam a construção e refatoração de sistemas (de IA ou não) com blueprints e checklists, ou auditam em modo somente leitura com relatórios — com instalador multi-engine (Claude Code, Codex, Cursor, Vibe, Antigravity e outros)",
+  "bin": {
+    "arc_forge": "bin/arc_forge.js"
+  },
+  "type": "module",
+  "scripts": {
+    "verify": "node scripts/test-installer.mjs"
+  },
+  "keywords": [
+    "architecture",
+    "design-patterns",
+    "skills",
+    "agents",
+    "audit",
+    "kb",
+    "claude",
+    "codex",
+    "cursor",
+    "vibe",
+    "antigravity"
+  ],
+  "files": [
+    ".agents/",
+    "bin/",
+    "lib/",
+    "scripts/",
+    "README.md",
+    "LICENSE",
+    "NOTICE.md"
+  ],
+  "license": "MIT",
+  "engines": {
+    "node": ">=18.17.0"
+  }
+}
