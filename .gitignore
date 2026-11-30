@@ -1,5 +1,6 @@
 node_modules/
 .arc_forge/
+.arc_forge_reports/
 *-report/
 .DS_Store
 Thumbs.db

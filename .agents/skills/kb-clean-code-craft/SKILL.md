@@ -1,6 +1,6 @@
 ---
 name: kb-clean-code-craft
-description: Aplique práticas de código limpo e engenharia pragmática para legibilidade, funções coesas, DRY de conhecimento, ortogonalidade, Lei de Demeter, CQS, contratos na borda e testes F.I.R.S.T. Ative ao escrever ou refatorar funções/classes ou auditar code smells e dívida técnica local (clean code, pragmatic programmer, DRY, orthogonality, ETC, Law of Demeter, Tell Don't Ask, CQS, naming, functions, broken windows, refactoring, tracer bullets). Guia a geração de código ou grava relatório de auditoria (somente leitura) em kb-clean-code-craft-report/.
+description: Aplique práticas de código limpo e engenharia pragmática para legibilidade, funções coesas, DRY de conhecimento, ortogonalidade, Lei de Demeter, CQS, contratos na borda e testes F.I.R.S.T. Ative ao escrever ou refatorar funções/classes ou auditar code smells e dívida técnica local (clean code, pragmatic programmer, DRY, orthogonality, ETC, Law of Demeter, Tell Don't Ask, CQS, naming, functions, broken windows, refactoring, tracer bullets). Guia a geração de código ou grava relatório de auditoria (somente leitura) em .arc_forge_reports/.
 license: MIT
 metadata:
   author: "Richard"
@@ -13,7 +13,7 @@ metadata:
 
 ## Quando usar
 - **Modo Construção:** Ative ao implementar funções, classes, pipelines de transformação de dados, fronteiras com bibliotecas externas, nomeação de símbolos, tratamento de erros/nulos ou refatoração local.
-- **Modo Auditoria (Somente Leitura):** Ative ao revisar PRs e detectar *code smells* (funções longas, *flag arguments*, *train wrecks*, retorno ambíguo de `null`, código comentado, duplicação de conhecimento, *broken windows*), gravando em `kb-clean-code-craft-report/audit.md`.
+- **Modo Auditoria (Somente Leitura):** Ative ao revisar PRs e detectar *code smells* (funções longas, *flag arguments*, *train wrecks*, retorno ambíguo de `null`, código comentado, duplicação de conhecimento, *broken windows*), gravando em `.arc_forge_reports/kb-clean-code-craft.md`.
 - **NÃO use** para fronteiras arquiteturais entre camadas (`kb-clean-architecture`), design de módulos profundos (`kb-module-design`), padrões GoF (`kb-design-patterns`), estilos distribuídos (`kb-architecture-styles`) ou ciclo rigoroso de TDD, depuração de causa raiz e verificação de execução (`kb-engineering-discipline`).
 
 ## Princípios e Fundamentos
@@ -54,7 +54,7 @@ metadata:
 ### Modo Auditoria (Somente Leitura)
 1. **Leia** arquivos-alvo, suíte de testes e scripts de automação sem alterar o repositório.
 2. **Audite** cada item do Checklist de avaliação, listando arquivo, símbolo e *smell* concreto.
-3. **Escreva** o relatório em `kb-clean-code-craft-report/audit.md` com o checklist preenchido e refatorações priorizadas.
+3. **Escreva** o relatório em `.arc_forge_reports/kb-clean-code-craft.md` com o checklist preenchido e refatorações priorizadas, incluindo ao final (no arquivo e na resposta ao usuário) a tabela de totais (`Crítico | Alto | Médio | Baixo | Total de Pontos`).
 
 ## Checklist de avaliação
 - [ ] Nomes de funções, classes e variáveis revelam intenção clara sem abreviações crípticas ou ambiguidades (Martin, cap. 2).

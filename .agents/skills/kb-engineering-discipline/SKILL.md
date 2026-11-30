@@ -1,6 +1,6 @@
 ---
 name: kb-engineering-discipline
-description: Aplique disciplina rigorosa de engenharia para mudanças cirúrgicas, simplicidade antes da abstração, ciclo TDD Red-Green-Refactor, depuração sistemática de causa raiz e verificação final com evidência fresca de execução. Ative ao corrigir bugs difíceis, implementar regras com TDD, fazer alterações pontuais em código existente ou auditar rigor de testes e evidências de conclusão (TDD, red green refactor, systematic debugging, root cause, surgical changes, simplicity first, verification before completion, characterization tests). Guia a geração de código/testes ou grava relatório de auditoria (somente leitura) em kb-engineering-discipline-report/.
+description: Aplique disciplina rigorosa de engenharia para mudanças cirúrgicas, simplicidade antes da abstração, ciclo TDD Red-Green-Refactor, depuração sistemática de causa raiz e verificação final com evidência fresca de execução. Ative ao corrigir bugs difíceis, implementar regras com TDD, fazer alterações pontuais em código existente ou auditar rigor de testes e evidências de conclusão (TDD, red green refactor, systematic debugging, root cause, surgical changes, simplicity first, verification before completion, characterization tests). Guia a geração de código/testes ou grava relatório de auditoria (somente leitura) em .arc_forge_reports/.
 license: MIT
 metadata:
   author: "Richard"
@@ -13,7 +13,7 @@ metadata:
 
 ## Quando usar
 - **Modo Construção:** Ative ao implementar novas regras de negócio ou correções via **TDD (*Red-Green-Refactor*)**, investigar falhas com **depuração sistemática de causa raiz**, executar **mudanças cirúrgicas** em repositórios existentes ou validar entregas antes de declará-las concluídas.
-- **Modo Auditoria (Somente Leitura):** Ative ao avaliar qualidade e cobertura da suíte de testes, fragilidade de mocks, ausência de testes de regressão para bugs corrigidos ou alterações fora de escopo em PRs, gravando em `kb-engineering-discipline-report/audit.md`.
+- **Modo Auditoria (Somente Leitura):** Ative ao avaliar qualidade e cobertura da suíte de testes, fragilidade de mocks, ausência de testes de regressão para bugs corrigidos ou alterações fora de escopo em PRs, gravando em `.arc_forge_reports/kb-engineering-discipline.md`.
 - **NÃO use** para decisões de fronteira arquitetural (`kb-clean-architecture`), estilos distribuídos (`kb-architecture-styles`) ou padrões GoF (`kb-design-patterns`).
 
 ## Princípios e Fundamentos
@@ -48,7 +48,7 @@ metadata:
 ### Modo Auditoria (Somente Leitura)
 1. **Leia** suíte de testes, cobertura de casos de borda, histórico de correções e scripts de verificação sem alterar arquivos.
 2. **Audite** presença de testes para fluxos críticos, isolamento de causa raiz vs. remendos de sintoma e aderência do diff ao escopo.
-3. **Escreva** o relatório em `kb-engineering-discipline-report/audit.md` com o checklist preenchido e lacunas priorizadas.
+3. **Escreva** o relatório em `.arc_forge_reports/kb-engineering-discipline.md` com o checklist preenchido e lacunas priorizadas, incluindo ao final (no arquivo e na resposta ao usuário) a tabela de totais (`Crítico | Alto | Médio | Baixo | Total de Pontos`).
 
 ## Checklist de avaliação
 - [ ] Premissas e trade-offs ambíguos foram explicitados antes de implementar (`karpathy-guidelines`).

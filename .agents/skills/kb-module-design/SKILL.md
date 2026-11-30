@@ -1,6 +1,6 @@
 ---
 name: kb-module-design
-description: Projete módulos profundos (deep modules), reduza complexidade estrutural, oculte informações de implementação, separe propósito geral de especializado, priorize deepening por hotspots e defina erros fora da existência. Ative ao desenhar APIs internas, bibliotecas, interfaces de módulos ou auditar módulos rasos, pass-through methods, métodos conjugados e vazamento de informação (deep modules, information hiding, complexity, pass-through methods, define errors out of existence, exception aggregation, deletion test, seam, hotspots, obvious code, critical path). Guia a geração de código ou grava relatório de auditoria (somente leitura) em kb-module-design-report/.
+description: Projete módulos profundos (deep modules), reduza complexidade estrutural, oculte informações de implementação, separe propósito geral de especializado, priorize deepening por hotspots e defina erros fora da existência. Ative ao desenhar APIs internas, bibliotecas, interfaces de módulos ou auditar módulos rasos, pass-through methods, métodos conjugados e vazamento de informação (deep modules, information hiding, complexity, pass-through methods, define errors out of existence, exception aggregation, deletion test, seam, hotspots, obvious code, critical path). Guia a geração de código ou grava relatório de auditoria (somente leitura) em .arc_forge_reports/.
 license: MIT
 metadata:
   author: "Richard"
@@ -13,7 +13,7 @@ metadata:
 
 ## Quando usar
 - **Modo Construção:** Ative ao projetar interfaces de módulos, SDKs internos, camadas de abstração, tratamento/agregação de erros, comentários de contrato ou ao aprofundar módulos existentes com alto atrito.
-- **Modo Auditoria (Somente Leitura):** Ative ao diagnosticar complexidade cognitiva, excesso de classes pequenas (*shallow modules*), *pass-through methods*, *conjoined methods*, mistura de propósito geral e específico, vazamento de informação, costuras especulativas ou comentários redundantes, gravando em `kb-module-design-report/audit.md`.
+- **Modo Auditoria (Somente Leitura):** Ative ao diagnosticar complexidade cognitiva, excesso de classes pequenas (*shallow modules*), *pass-through methods*, *conjoined methods*, mistura de propósito geral e específico, vazamento de informação, costuras especulativas ou comentários redundantes, gravando em `.arc_forge_reports/kb-module-design.md`.
 - **NÃO use** para fronteiras arquiteturais corporativas (`kb-clean-architecture`), estilos distribuídos (`kb-architecture-styles`), padrões GoF específicos (`kb-design-patterns`) ou padrões de persistência (`kb-enterprise-patterns`).
 
 ## Princípios e Fundamentos
@@ -56,7 +56,7 @@ metadata:
 ### Modo Auditoria (Somente Leitura)
 1. **Leia** *hotspots* do histórico, interfaces públicas, classes utilitárias, camadas e blocos de tratamento de erro sem alterar arquivos.
 2. **Audite** os sinais de alerta: *shallow modules*, falha no *Deletion Test*, *information leakage*, *temporal decomposition*, *pass-through methods*, *conjoined methods*, mistura geral/específico e excesso de exceções.
-3. **Escreva** o relatório em `kb-module-design-report/audit.md` com o checklist preenchido e propostas de consolidação priorizadas por impacto.
+3. **Escreva** o relatório em `.arc_forge_reports/kb-module-design.md` com o checklist preenchido e propostas de consolidação priorizadas por impacto, incluindo ao final (no arquivo e na resposta ao usuário) a tabela de totais (`Crítico | Alto | Médio | Baixo | Total de Pontos`).
 
 ## Checklist de avaliação
 - [ ] Módulos centrais são profundos: interfaces concisas encapsulam lógica substantiva e passam no *Deletion Test* (Ousterhout, cap. 4 e cap. 9; `improve-codebase-architecture`).

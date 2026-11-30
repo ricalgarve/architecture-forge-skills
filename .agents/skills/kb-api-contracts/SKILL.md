@@ -1,6 +1,6 @@
 ---
 name: kb-api-contracts
-description: Projete contratos de API HTTP/REST e GraphQL orientados a recursos, Contract-First (OpenAPI 3.1), erros padronizados RFC 9457 (Problem Details), paginação por cursor, idempotência, versionamento compatível e prevenção de N+1. Ative ao especificar endpoints, schemas de erro ou auditar APIs chatty, vazamento de stack traces e quebra de contrato (API design, REST, OpenAPI, Problem Details, RFC 9457, RFC 7807, cursor pagination, idempotency key, GraphQL, DataLoader, tolerant reader). Guia a geração de código/especificação ou grava relatório de auditoria (somente leitura) em kb-api-contracts-report/.
+description: Projete contratos de API HTTP/REST e GraphQL orientados a recursos, Contract-First (OpenAPI 3.1), erros padronizados RFC 9457 (Problem Details), paginação por cursor, idempotência, versionamento compatível e prevenção de N+1. Ative ao especificar endpoints, schemas de erro ou auditar APIs chatty, vazamento de stack traces e quebra de contrato (API design, REST, OpenAPI, Problem Details, RFC 9457, RFC 7807, cursor pagination, idempotency key, GraphQL, DataLoader, tolerant reader). Guia a geração de código/especificação ou grava relatório de auditoria (somente leitura) em .arc_forge_reports/.
 license: MIT
 metadata:
   author: "Richard"
@@ -13,7 +13,7 @@ metadata:
 
 ## Quando usar
 - **Modo Construção:** Ative ao modelar APIs REST ou BFFs GraphQL, redigir especificações OpenAPI 3.1 (*Contract-First*), padronizar respostas de erro (RFC 9457 / RFC 7807), implementar paginação por cursor, mutações idempotentes ou políticas de versionamento e depreciação.
-- **Modo Auditoria (Somente Leitura):** Ative ao revisar endpoints buscando verbos em URIs, formatos de erro inconsistentes, vazamento de detalhes internos, *offset* profundo sem limite, falta de `Idempotency-Key` em mutações críticas ou N+1 em resolvers, gravando em `kb-api-contracts-report/audit.md`.
+- **Modo Auditoria (Somente Leitura):** Ative ao revisar endpoints buscando verbos em URIs, formatos de erro inconsistentes, vazamento de detalhes internos, *offset* profundo sem limite, falta de `Idempotency-Key` em mutações críticas ou N+1 em resolvers, gravando em `.arc_forge_reports/kb-api-contracts.md`.
 - **NÃO use** para fronteiras internas de domínio (`kb-clean-architecture`), *Remote Facade* no nível de aplicação (`kb-enterprise-patterns`) ou autenticação/autorização detalhada (`kb-security-by-design`).
 
 ## Princípios e Fundamentos
@@ -51,7 +51,7 @@ metadata:
 ### Modo Auditoria (Somente Leitura)
 1. **Leia** definições de rotas, schemas, middlewares de erro e resolvers sem alterar arquivos.
 2. **Audite** cada item do Checklist de avaliação, apontando rotas infratoras, respostas fora do padrão e riscos de quebra.
-3. **Escreva** o relatório em `kb-api-contracts-report/audit.md` com o checklist preenchido e plano de remediação.
+3. **Escreva** o relatório em `.arc_forge_reports/kb-api-contracts.md` com o checklist preenchido e plano de remediação, incluindo ao final (no arquivo e na resposta ao usuário) a tabela de totais (`Crítico | Alto | Médio | Baixo | Total de Pontos`).
 
 ## Checklist de avaliação
 - [ ] URIs representam recursos (substantivos) com métodos e códigos HTTP semanticamente corretos (`api-designer`).

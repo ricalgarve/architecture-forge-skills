@@ -171,6 +171,8 @@ try {
     for (const sec of ['Modo Construção', 'Modo Auditoria', 'Checklist de avaliação', 'Anti-padrões']) {
       check(content.includes(sec), `${skillName}: contém seção "${sec}"`);
     }
+    check(content.includes('.arc_forge_reports/'), `${skillName}: centraliza relatórios em .arc_forge_reports/`);
+    check(!content.includes('-report/audit.md'), `${skillName}: não usa padrão antigo -report/audit.md`);
 
     const refMatches = [...content.matchAll(/\(references\/([^)]+)\)/g)];
     check(refMatches.length > 0, `${skillName}: referencia pelo menos 1 blueprint em references/`);

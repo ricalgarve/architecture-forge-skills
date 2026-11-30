@@ -1,6 +1,6 @@
 ---
 name: kb-enterprise-patterns
-description: Estruture lógica de domínio, acesso a dados, apresentação web (MVC, Page/Front/Application Controller), Value Objects/Money, Repository/Query Object, fronteiras remotas (Remote Facade + DTO) e concorrência em aplicações corporativas. Ative ao escolher Transaction Script vs. Domain Model, desenhar MVC/Data Mapper/Repository ou auditar acoplamento entre domínio, SQL e UI (enterprise patterns, PoEAA, DDD, bounded context, MVC, model view controller, front controller, page controller, remote facade, domain model, transaction script, service layer, data mapper, repository, unit of work, value object, money, special case, DTO). Guia a geração de código ou grava relatório de auditoria (somente leitura) em kb-enterprise-patterns-report/.
+description: Estruture lógica de domínio, acesso a dados, apresentação web (MVC, Page/Front/Application Controller), Value Objects/Money, Repository/Query Object, fronteiras remotas (Remote Facade + DTO) e concorrência em aplicações corporativas. Ative ao escolher Transaction Script vs. Domain Model, desenhar MVC/Data Mapper/Repository ou auditar acoplamento entre domínio, SQL e UI (enterprise patterns, PoEAA, DDD, bounded context, MVC, model view controller, front controller, page controller, remote facade, domain model, transaction script, service layer, data mapper, repository, unit of work, value object, money, special case, DTO). Guia a geração de código ou grava relatório de auditoria (somente leitura) em .arc_forge_reports/.
 license: MIT
 metadata:
   author: "Richard"
@@ -13,7 +13,7 @@ metadata:
 
 ## Quando usar
 - **Modo Construção:** Ative ao organizar as três camadas corporativas (Apresentação, Domínio e Fonte de Dados), modelar lógica de domínio (*Transaction Script*, *Domain Model* rico em *Bounded Context*, *Value Objects*/*Money*, *Special Case*), estruturar apresentação Web com **MVC**, criar *Service Layer*, *Data Mapper*/*Repository*, *Remote Facade + DTO*, gestão de estado de sessão ou controle de concorrência offline.
-- **Modo Auditoria (Somente Leitura):** Ative ao revisar SQL em controllers/views, modelos anêmicos ou sobre-engenheirados, aritmética monetária com ponto flutuante, N+1 / *Lazy Load* descontrolado, estado de sessão preso em memória de servidor sem necessidade ou chamadas remotas granulares demais, gravando em `kb-enterprise-patterns-report/audit.md`.
+- **Modo Auditoria (Somente Leitura):** Ative ao revisar SQL em controllers/views, modelos anêmicos ou sobre-engenheirados, aritmética monetária com ponto flutuante, N+1 / *Lazy Load* descontrolado, estado de sessão preso em memória de servidor sem necessidade ou chamadas remotas granulares demais, gravando em `.arc_forge_reports/kb-enterprise-patterns.md`.
 - **NÃO use** para definir a Regra da Dependência e anéis concêntricos (`kb-clean-architecture`), contratos HTTP/OpenAPI/paginação (`kb-api-contracts`), estilos distribuídos (`kb-architecture-styles`) ou decompor bancos em microsserviços (`kb-distributed-tradeoffs`).
 
 ## Princípios e Fundamentos
@@ -57,7 +57,7 @@ metadata:
 ### Modo Auditoria (Somente Leitura)
 1. **Leia** domínio, acesso a dados, controllers, views, gestão de sessão e endpoints remotos sem alterar arquivos.
 2. **Audite** cada item do Checklist de avaliação, detectando vazamento de SQL/negócio em controllers, uso de float em dinheiro e desalinhamento de padrão.
-3. **Escreva** o relatório em `kb-enterprise-patterns-report/audit.md` com o checklist preenchido e recomendações.
+3. **Escreva** o relatório em `.arc_forge_reports/kb-enterprise-patterns.md` com o checklist preenchido e recomendações, incluindo ao final (no arquivo e na resposta ao usuário) a tabela de totais (`Crítico | Alto | Médio | Baixo | Total de Pontos`).
 
 ## Checklist de avaliação
 - [ ] O padrão de domínio (*Transaction Script*, *Active Record* ou *Domain Model*) é proporcional à complexidade real (Fowler, cap. 2 e cap. 9).

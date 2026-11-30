@@ -1,6 +1,6 @@
 ---
 name: kb-security-by-design
-description: Projete segurança por construção (Pit of Success), valide fronteiras de confiança (Trust Boundaries), blinde rotas privadas por padrão (default-deny), previna injeções e IDOR (AuthN/AuthZ em camadas), proteja segredos/criptografia e evite vazamento em erros e logs. Ative ao implementar autenticação, autorização, rotas privadas/admin, webhooks assinados, validação de entrada, integração com banco/tokens ou auditar exposição de endpoints, vulnerabilidades OWASP e APIs propensas a erro de uso (security by design, pit of success, trust boundary, default-deny, private routes, OWASP, IDOR, authn, authz, SQL injection, secrets, JWT, Argon2, bcrypt). Guia a geração de código ou grava relatório de auditoria (somente leitura) em kb-security-by-design-report/.
+description: Projete segurança por construção (Pit of Success), valide fronteiras de confiança (Trust Boundaries), blinde rotas privadas por padrão (default-deny), previna injeções e IDOR (AuthN/AuthZ em camadas), proteja segredos/criptografia e evite vazamento em erros e logs. Ative ao implementar autenticação, autorização, rotas privadas/admin, webhooks assinados, validação de entrada, integração com banco/tokens ou auditar exposição de endpoints, vulnerabilidades OWASP e APIs propensas a erro de uso (security by design, pit of success, trust boundary, default-deny, private routes, OWASP, IDOR, authn, authz, SQL injection, secrets, JWT, Argon2, bcrypt). Guia a geração de código ou grava relatório de auditoria (somente leitura) em .arc_forge_reports/.
 license: MIT
 metadata:
   author: "Richard"
@@ -13,7 +13,7 @@ metadata:
 
 ## Quando usar
 - **Modo Construção:** Ative ao modelar fronteiras de entrada externa (HTTP, *Server Actions*, webhooks, filas, variáveis de ambiente), proteger rotas privadas (*default-deny routing*), fluxos de autenticação/autorização (*anti-IDOR*), hashing de senhas, validação estrita de payloads, consultas ao banco e configuração de cabeçalhos de segurança.
-- **Modo Auditoria (Somente Leitura):** Ative ao revisar inventário de rotas procurando endpoints privados/admin/debug expostos, *Server Actions* ou BFFs sem guarda no servidor, risco OWASP Top 10, APIs internas com *defaults* perigosos, queries interpoladas, ausência de checagem de posse (*IDOR*), segredos em código ou vazamento de PII em logs, gravando em `kb-security-by-design-report/audit.md`.
+- **Modo Auditoria (Somente Leitura):** Ative ao revisar inventário de rotas procurando endpoints privados/admin/debug expostos, *Server Actions* ou BFFs sem guarda no servidor, risco OWASP Top 10, APIs internas com *defaults* perigosos, queries interpoladas, ausência de checagem de posse (*IDOR*), segredos em código ou vazamento de PII em logs, gravando em `.arc_forge_reports/kb-security-by-design.md`.
 - **NÃO use** para modelagem de endpoints/OpenAPI (`kb-api-contracts`), fronteiras Clean/Hexagonal (`kb-clean-architecture`) ou escolha de estilos arquiteturais (`kb-architecture-styles`).
 
 ## Princípios e Fundamentos
@@ -54,7 +54,7 @@ metadata:
 ### Modo Auditoria (Somente Leitura)
 1. **Leia** todo o mapa de rotas HTTP, *Server Actions*, endpoints `/admin`/`/internal`/`/debug`, webhooks, políticas de AuthN/AuthZ, queries e logs sem alterar arquivos.
 2. **Audite** cada item do Checklist de avaliação, destacando rotas privadas potencialmente expostas por *opt-in* esquecido ou proteção apenas client-side, classificando por severidade e vetor de exploração.
-3. **Escreva** o relatório em `kb-security-by-design-report/audit.md` com o checklist preenchido e correções priorizadas.
+3. **Escreva** o relatório em `.arc_forge_reports/kb-security-by-design.md` com o checklist preenchido e correções priorizadas, incluindo ao final (no arquivo e na resposta ao usuário) a tabela de totais (`Crítico | Alto | Médio | Baixo | Total de Pontos`).
 
 ## Checklist de avaliação
 - [ ] Roteamento adota *default-deny* no servidor com `PUBLIC_ROUTES_ALLOWLIST` explícita e auditável (`secure-code-guardian`).

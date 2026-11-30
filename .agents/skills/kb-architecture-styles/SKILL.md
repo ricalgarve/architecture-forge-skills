@@ -1,6 +1,6 @@
 ---
 name: kb-architecture-styles
-description: Selecione e evolua estilos arquiteturais (em camadas, pipeline, modular, microkernel, orientado a eventos, baseado em serviços, microsserviços e space-based) guiados por características arquiteturais, modularidade/connascence e fitness functions. Ative ao escolher topologia de sistema ou auditar aderência estrutural, Entity Trap e falácias distribuídas (architecture styles, monolith, modular monolith, pipeline, pipes and filters, microkernel, event-driven, microservices, space-based, fitness functions, connascence, fallacies of distributed computing). Guia a geração de código ou grava relatório de auditoria (somente leitura) em kb-architecture-styles-report/.
+description: Selecione e evolua estilos arquiteturais (em camadas, pipeline, modular, microkernel, orientado a eventos, baseado em serviços, microsserviços e space-based) guiados por características arquiteturais, modularidade/connascence e fitness functions. Ative ao escolher topologia de sistema ou auditar aderência estrutural, Entity Trap e falácias distribuídas (architecture styles, monolith, modular monolith, pipeline, pipes and filters, microkernel, event-driven, microservices, space-based, fitness functions, connascence, fallacies of distributed computing). Guia a geração de código ou grava relatório de auditoria (somente leitura) em .arc_forge_reports/.
 license: MIT
 metadata:
   author: "Richard"
@@ -13,7 +13,7 @@ metadata:
 
 ## Quando usar
 - **Modo Construção:** Ative ao escolher a topologia macro de um sistema (camadas, *pipeline*, monólito modular, *microkernel*/plug-in, orientado a eventos, baseado em serviços, microsserviços ou *space-based*), medir modularidade/*connascence*, definir particionamento técnico vs. de domínio ou implementar *fitness functions* automatizadas.
-- **Modo Auditoria (Somente Leitura):** Ative ao diagnosticar *Architecture by Implication*, *Big Ball of Mud*, *Entity Trap*, violação de camadas fechadas, *connascence* dinâmica excessiva, perda de eventos ou ausência de *fitness functions*, gravando em `kb-architecture-styles-report/audit.md`.
+- **Modo Auditoria (Somente Leitura):** Ative ao diagnosticar *Architecture by Implication*, *Big Ball of Mud*, *Entity Trap*, violação de camadas fechadas, *connascence* dinâmica excessiva, perda de eventos ou ausência de *fitness functions*, gravando em `.arc_forge_reports/kb-architecture-styles.md`.
 - **NÃO use** para higiene de código (`kb-clean-code-craft`), decomposição profunda de bancos e sagas distribuídas (`kb-distributed-tradeoffs`) ou redação formal de ADRs (`kb-architect-decisions`).
 
 ## Princípios e Fundamentos
@@ -52,7 +52,7 @@ metadata:
 ### Modo Auditoria (Somente Leitura)
 1. **Leia** estrutura de módulos, deploy, integrações e pipeline de CI sem alterar arquivos.
 2. **Audite** alinhamento entre estilo praticado e características, detectando *sinkhole*, *Big Ball of Mud*, *Entity Trap* ou falácias distribuídas ignoradas.
-3. **Escreva** o relatório em `kb-architecture-styles-report/audit.md` com o checklist preenchido e plano de evolução.
+3. **Escreva** o relatório em `.arc_forge_reports/kb-architecture-styles.md` com o checklist preenchido e plano de evolução, incluindo ao final (no arquivo e na resposta ao usuário) a tabela de totais (`Crítico | Alto | Médio | Baixo | Total de Pontos`).
 
 ## Checklist de avaliação
 - [ ] As características arquiteturais prioritárias (top ~3) estão explícitas e alinhadas ao estilo escolhido (Richards & Ford, cap. 4 e cap. 18).

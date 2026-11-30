@@ -1,6 +1,6 @@
 ---
 name: kb-web-vanilla-jquery
-description: Estruture frontends em HTML5 puro, CSS modular, JavaScript Vanilla (ES Modules) e jQuery organizado sem código espaguete: progressive enhancement, desacoplamento CSS vs. seletores data-*, estado fora do DOM, delegação de eventos com namespace, prevenção de DOM XSS e Gateway HTTP único com cancelamento. Ative ao construir sites/portais sem framework SPA, templates server-side (Django/Flask/PHP/MVC) ou modernizar bases jQuery legadas (HTML5, vanilla javascript, jQuery, ES modules, event delegation, data attributes, progressive enhancement, DOM XSS, fetch, ajax). Guia a geração de código ou grava relatório de auditoria (somente leitura) em kb-web-vanilla-jquery-report/.
+description: Estruture frontends em HTML5 puro, CSS modular, JavaScript Vanilla (ES Modules) e jQuery organizado sem código espaguete: progressive enhancement, desacoplamento CSS vs. seletores data-*, estado fora do DOM, delegação de eventos com namespace, prevenção de DOM XSS e Gateway HTTP único com cancelamento. Ative ao construir sites/portais sem framework SPA, templates server-side (Django/Flask/PHP/MVC) ou modernizar bases jQuery legadas (HTML5, vanilla javascript, jQuery, ES modules, event delegation, data attributes, progressive enhancement, DOM XSS, fetch, ajax). Guia a geração de código ou grava relatório de auditoria (somente leitura) em .arc_forge_reports/.
 license: MIT
 metadata:
   author: "Richard"
@@ -13,7 +13,7 @@ metadata:
 
 ## Quando usar
 - **Modo Construção:** Ative em projetos com **HTML5/CSS/JavaScript puro**, **jQuery** ou templates renderizados no servidor (Jinja2/Django, Flask, EJS, Blade, Razor, Thymeleaf) para criar módulos limpos, interações sem framework SPA e widgets acessíveis. Combine com `kb-ui-design-systems` para definir tokens CSS, estilo visual (ex.: *Minimalismo*, *Glassmorphism*, *Bento*) e padrão de layout com o usuário.
-- **Modo Auditoria (Somente Leitura):** Ative ao revisar `$(document).ready` gigantes, seletores acoplados a classes visuais, regras de negócio parseando texto do DOM, concatenação insegura em `innerHTML`/`$.html()` (DOM XSS), vazamento global em `window` ou chamadas `$.ajax`/`fetch` espalhadas sem timeout/abort, gravando em `kb-web-vanilla-jquery-report/audit.md`.
+- **Modo Auditoria (Somente Leitura):** Ative ao revisar `$(document).ready` gigantes, seletores acoplados a classes visuais, regras de negócio parseando texto do DOM, concatenação insegura em `innerHTML`/`$.html()` (DOM XSS), vazamento global em `window` ou chamadas `$.ajax`/`fetch` espalhadas sem timeout/abort, gravando em `.arc_forge_reports/kb-web-vanilla-jquery.md`.
 - **NÃO use** para React/Next.js (`kb-frontend-architecture`), Angular (`kb-angular-architecture`) ou arquitetura de tokens/acessibilidade pura (`kb-ui-design-systems`).
 
 ## Princípios e Fundamentos
@@ -50,7 +50,7 @@ metadata:
 ### Modo Auditoria (Somente Leitura)
 1. **Leia** arquivos `.html`, templates server-side e scripts `.js` sem alterar arquivos.
 2. **Audite** cada item do Checklist de avaliação, destacando pontos de DOM XSS (`innerHTML`/`$.html()`), acoplamento a classes CSS, vazamento global e corrida em AJAX.
-3. **Escreva** o relatório em `kb-web-vanilla-jquery-report/audit.md` com o checklist preenchido e refatorações priorizadas.
+3. **Escreva** o relatório em `.arc_forge_reports/kb-web-vanilla-jquery.md` com o checklist preenchido e refatorações priorizadas, incluindo ao final (no arquivo e na resposta ao usuário) a tabela de totais (`Crítico | Alto | Médio | Baixo | Total de Pontos`).
 
 ## Checklist de avaliação
 - [ ] HTML5 semântico (`main`, `form`, `button`, `dialog`, `template`) sustenta acessibilidade e *progressive enhancement*, sem lógica de domínio acoplada ao template (Fowler, cap. 14).

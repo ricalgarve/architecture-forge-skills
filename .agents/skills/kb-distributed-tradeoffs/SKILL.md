@@ -1,6 +1,6 @@
 ---
 name: kb-distributed-tradeoffs
-description: Analise trade-offs de arquiteturas distribuídas, acoplamento de quanta, decomposição de componentes e bancos de dados, padrões de reuso, propriedade de dados, granularidade de serviços, migração incremental Strangler Fig, resiliência (timeouts, circuit breaker, correlation ID), Stamp Coupling e sagas. Ative ao quebrar monólitos, modernizar legados, definir fronteiras de serviços/dados ou auditar acoplamento estático/dinâmico entre serviços (distributed architecture, hard parts, architecture quantum, data sovereignty, granularity, reuse patterns, stamp coupling, sagas, orchestration, choreography, strangler fig, circuit breaker, correlation id, trade-offs). Guia a geração de código ou grava relatório de auditoria (somente leitura) em kb-distributed-tradeoffs-report/.
+description: Analise trade-offs de arquiteturas distribuídas, acoplamento de quanta, decomposição de componentes e bancos de dados, padrões de reuso, propriedade de dados, granularidade de serviços, migração incremental Strangler Fig, resiliência (timeouts, circuit breaker, correlation ID), Stamp Coupling e sagas. Ative ao quebrar monólitos, modernizar legados, definir fronteiras de serviços/dados ou auditar acoplamento estático/dinâmico entre serviços (distributed architecture, hard parts, architecture quantum, data sovereignty, granularity, reuse patterns, stamp coupling, sagas, orchestration, choreography, strangler fig, circuit breaker, correlation id, trade-offs). Guia a geração de código ou grava relatório de auditoria (somente leitura) em .arc_forge_reports/.
 license: MIT
 metadata:
   author: "Richard"
@@ -13,7 +13,7 @@ metadata:
 
 ## Quando usar
 - **Modo Construção:** Ative ao decompor um monólito em serviços, modernizar legado via *Strangler Fig*, separar bancos compartilhados, decidir granularidade, escolher padrões de reuso e acesso a dados entre domínios, enxugar contratos (*Stamp Coupling*), implementar *Circuit Breaker*/timeouts/`x-correlation-id` ou desenhar sagas.
-- **Modo Auditoria (Somente Leitura):** Ative ao diagnosticar acoplamento oculto entre serviços, bancos compartilhados ou escrita conjunta sem dono, *over-splitting*, payloads inchados (*Stamp Coupling*), chamadas externas sem timeout/fallback ou sagas assíncronas atômicas sem compensação, gravando em `kb-distributed-tradeoffs-report/audit.md`.
+- **Modo Auditoria (Somente Leitura):** Ative ao diagnosticar acoplamento oculto entre serviços, bancos compartilhados ou escrita conjunta sem dono, *over-splitting*, payloads inchados (*Stamp Coupling*), chamadas externas sem timeout/fallback ou sagas assíncronas atômicas sem compensação, gravando em `.arc_forge_reports/kb-distributed-tradeoffs.md`.
 - **NÃO use** para escolher o estilo macro inicial (`kb-architecture-styles`), fronteiras internas de um serviço (`kb-clean-architecture`), contratos HTTP/OpenAPI (`kb-api-contracts`) ou padrões GoF locais (`kb-design-patterns`).
 
 ## Princípios e Fundamentos
@@ -56,7 +56,7 @@ metadata:
 ### Modo Auditoria (Somente Leitura)
 1. **Leia** topologia de serviços, esquemas, libs compartilhadas, contratos de eventos e chamadas de rede sem alterar arquivos.
 2. **Audite** acoplamento estático (bancos/escrita conjunta/libs) e dinâmico (cadeias síncronas sem timeout/circuit breaker/correlation ID, sagas mal combinadas, *Stamp Coupling*) frente ao Checklist.
-3. **Escreva** o relatório em `kb-distributed-tradeoffs-report/audit.md` com o checklist preenchido e recomendações priorizadas.
+3. **Escreva** o relatório em `.arc_forge_reports/kb-distributed-tradeoffs.md` com o checklist preenchido e recomendações priorizadas, incluindo ao final (no arquivo e na resposta ao usuário) a tabela de totais (`Crítico | Alto | Médio | Baixo | Total de Pontos`).
 
 ## Checklist de avaliação
 - [ ] Cada serviço/domínio possui propriedade única de escrita sobre seus dados (*Single Ownership*) (Ford et al., cap. 6 e cap. 9).

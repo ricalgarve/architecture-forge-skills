@@ -16,7 +16,7 @@ Orquestrada por **`arc-guide`** (que seleciona de 2 a 4 skills `kb-*` aderentes 
 | Modo | Quando ativa | O que faz |
 | :--- | :--- | :--- |
 | **Construção** | Pedidos para *criar, construir, implementar ou refatorar* | Aplica princípios, blueprints canônicos (`references/` sob demanda) e checklists de qualidade, alinhando layout/estilo visual quando aplicável. |
-| **Auditoria (Somente Leitura)** | Pedidos para *auditar, revisar ou diagnosticar* | Avalia código e arquitetura sem alterar arquivos-fonte e grava relatórios estruturados em `<skill>-report/audit.md`. |
+| **Auditoria (Somente Leitura)** | Pedidos para *auditar, revisar ou diagnosticar* | Avalia código e arquitetura sem alterar arquivos-fonte e centraliza relatórios em `.arc_forge_reports/` (`<skill>.md` e `audit-summary.md`) com tabela de totais de pontos detectados. |
 
 ---
 

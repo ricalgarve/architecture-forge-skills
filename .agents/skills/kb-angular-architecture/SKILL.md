@@ -1,6 +1,6 @@
 ---
 name: kb-angular-architecture
-description: Estruture aplicações Angular modernas (v16–19+) com Standalone Components orientados a domínio/features, separação Smart vs. Presentational com OnPush, estado reativo via Signals + RxJS sem vazamentos, injeção de dependência via InjectionToken (Ports & Adapters), interceptors funcionais e lazy loading. Ative ao projetar apps Angular, migrar NgModules ou auditar subscribes vazados, SharedModule inchado e detecção de mudanças (angular, standalone components, signals, rxjs, onpush, injection token, facade, lazy loading, functional guards, interceptors). Guia a geração de código ou grava relatório de auditoria (somente leitura) em kb-angular-architecture-report/.
+description: Estruture aplicações Angular modernas (v16–19+) com Standalone Components orientados a domínio/features, separação Smart vs. Presentational com OnPush, estado reativo via Signals + RxJS sem vazamentos, injeção de dependência via InjectionToken (Ports & Adapters), interceptors funcionais e lazy loading. Ative ao projetar apps Angular, migrar NgModules ou auditar subscribes vazados, SharedModule inchado e detecção de mudanças (angular, standalone components, signals, rxjs, onpush, injection token, facade, lazy loading, functional guards, interceptors). Guia a geração de código ou grava relatório de auditoria (somente leitura) em .arc_forge_reports/.
 license: MIT
 metadata:
   author: "Richard"
@@ -13,7 +13,7 @@ metadata:
 
 ## Quando usar
 - **Modo Construção:** Ative ao estruturar ou refatorar aplicações **Angular** com *Standalone Components* por domínio, *Facades* com **Signals + RxJS**, `InjectionToken` como *Ports & Adapters*, *interceptors* funcionais e *lazy loading* de rotas. Combine com `kb-ui-design-systems` ao criar telas para alinhar estilo visual e layout com o usuário.
-- **Modo Auditoria (Somente Leitura):** Ative ao revisar `SharedModule` monolítico, `.subscribe()` sem `takeUntilDestroyed`/`async`, lógica HTTP dentro de componentes visuais, ausência de `OnPush` ou acoplamento direto a `HttpClient` no domínio, gravando em `kb-angular-architecture-report/audit.md`.
+- **Modo Auditoria (Somente Leitura):** Ative ao revisar `SharedModule` monolítico, `.subscribe()` sem `takeUntilDestroyed`/`async`, lógica HTTP dentro de componentes visuais, ausência de `OnPush` ou acoplamento direto a `HttpClient` no domínio, gravando em `.arc_forge_reports/kb-angular-architecture.md`.
 - **NÃO use** para React/Next.js (`kb-frontend-architecture`), HTML puro/jQuery (`kb-web-vanilla-jquery`), tokens visuais/estilos (`kb-ui-design-systems`) ou proteção autoritativa de API no backend (`kb-security-by-design`).
 
 ## Princípios e Fundamentos
@@ -48,7 +48,7 @@ metadata:
 ### Modo Auditoria (Somente Leitura)
 1. **Leia** módulos, rotas, componentes, serviços, *interceptors* e `.subscribe()` sem alterar arquivos.
 2. **Audite** cada item do Checklist de avaliação, reportando arquivo, símbolo e impacto.
-3. **Escreva** o relatório em `kb-angular-architecture-report/audit.md` com o checklist preenchido e plano incremental.
+3. **Escreva** o relatório em `.arc_forge_reports/kb-angular-architecture.md` com o checklist preenchido e plano incremental, incluindo ao final (no arquivo e na resposta ao usuário) a tabela de totais (`Crítico | Alto | Médio | Baixo | Total de Pontos`).
 
 ## Checklist de avaliação
 - [ ] Funcionalidades são organizadas por domínio com *Standalone Components* e *lazy loading* nas rotas (`angular-architect`).

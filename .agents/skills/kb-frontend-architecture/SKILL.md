@@ -1,6 +1,6 @@
 ---
 name: kb-frontend-architecture
-description: Estruture arquitetura de componentes React e Next.js escalável com composição (Compound Components), injeção de dependência via Contexto ({ state, actions, meta }), separação Server/Client (RSC), eliminação de waterfalls e controle de bundle e re-renders. Ative ao projetar aplicações React/Next.js, refatorar proliferação de boolean props ou auditar waterfalls de dados, barrel imports e useEffect desnecessário (react architecture, nextjs, composition patterns, compound components, context interface, RSC, server actions, waterfall, barrel files, derived state, rerenders). Guia a geração de código ou grava relatório de auditoria (somente leitura) em kb-frontend-architecture-report/.
+description: Estruture arquitetura de componentes React e Next.js escalável com composição (Compound Components), injeção de dependência via Contexto ({ state, actions, meta }), separação Server/Client (RSC), eliminação de waterfalls e controle de bundle e re-renders. Ative ao projetar aplicações React/Next.js, refatorar proliferação de boolean props ou auditar waterfalls de dados, barrel imports e useEffect desnecessário (react architecture, nextjs, composition patterns, compound components, context interface, RSC, server actions, waterfall, barrel files, derived state, rerenders). Guia a geração de código ou grava relatório de auditoria (somente leitura) em .arc_forge_reports/.
 license: MIT
 metadata:
   author: "Richard"
@@ -13,7 +13,7 @@ metadata:
 
 ## Quando usar
 - **Modo Construção:** Ative em projetos **React e Next.js** ao projetar componentes compostos reutilizáveis, eliminar proliferação de *boolean props*, definir contratos de Contexto para múltiplos provedores, estruturar fronteiras Server/Client (RSC/Next.js), otimizar carregamento paralelo sem *waterfalls* ou reduzir tamanho de *bundle*. Combine sempre com `kb-ui-design-systems` ao criar novas interfaces para alinhar layout/estilo visual (ex.: *Glassmorphism*, *Bento Grid*, *App Shell*) com o usuário.
-- **Modo Auditoria (Somente Leitura):** Ative ao revisar componentes React/Next.js monolíticos cheios de flags, `await` sequenciais causando *waterfalls*, *barrel imports* puxando pacotes inteiros, estado derivado sincronizado em `useEffect` ou vazamento de dados/segredos para Client Components, gravando em `kb-frontend-architecture-report/audit.md`.
+- **Modo Auditoria (Somente Leitura):** Ative ao revisar componentes React/Next.js monolíticos cheios de flags, `await` sequenciais causando *waterfalls*, *barrel imports* puxando pacotes inteiros, estado derivado sincronizado em `useEffect` ou vazamento de dados/segredos para Client Components, gravando em `.arc_forge_reports/kb-frontend-architecture.md`.
 - **NÃO use** para projetos Angular (`kb-angular-architecture`), HTML puro/Vanilla JS/jQuery (`kb-web-vanilla-jquery`), tokens visuais/estilos/acessibilidade (`kb-ui-design-systems`) ou contratos HTTP de backend (`kb-api-contracts`).
 
 ## Princípios e Fundamentos
@@ -52,7 +52,7 @@ metadata:
 ### Modo Auditoria (Somente Leitura)
 1. **Leia** componentes, páginas/rotas, Server Actions e hooks sem alterar arquivos.
 2. **Audite** cada item do Checklist de avaliação, listando arquivo, linha/símbolo e impacto (`CRITICAL` / `HIGH` / `MEDIUM`).
-3. **Escreva** o relatório em `kb-frontend-architecture-report/audit.md` com o checklist preenchido e refatorações priorizadas.
+3. **Escreva** o relatório em `.arc_forge_reports/kb-frontend-architecture.md` com o checklist preenchido e refatorações priorizadas, incluindo ao final (no arquivo e na resposta ao usuário) a tabela de totais (`Crítico | Alto | Médio | Baixo | Total de Pontos`).
 
 ## Checklist de avaliação
 - [ ] Componentes complexos usam composição (`children`, *Compound Components*, *Explicit Variants*) em vez de proliferação de *boolean props* (`composition-patterns`).

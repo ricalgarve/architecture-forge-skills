@@ -1,6 +1,6 @@
 ---
 name: kb-clean-architecture
-description: Estruture fronteiras arquiteturais (Clean, Hexagonal/Ports & Adapters e Onion Architecture), isole regras de negócio de frameworks/bancos/UI e controle a direção das dependências no código. Ative ao projetar camadas concêntricas, inverter dependências ou auditar violações da Dependency Rule, acoplamento de componentes e fronteira de testes (clean architecture, onion architecture, hexagonal, ports and adapters, dependency rule, boundaries, facade, entities, use cases, humble object, main component, test boundary, REP, CCP, CRP, ADP, SDP, SAP). Guia a geração de código ou grava relatório de auditoria (somente leitura) em kb-clean-architecture-report/.
+description: Estruture fronteiras arquiteturais (Clean, Hexagonal/Ports & Adapters e Onion Architecture), isole regras de negócio de frameworks/bancos/UI e controle a direção das dependências no código. Ative ao projetar camadas concêntricas, inverter dependências ou auditar violações da Dependency Rule, acoplamento de componentes e fronteira de testes (clean architecture, onion architecture, hexagonal, ports and adapters, dependency rule, boundaries, facade, entities, use cases, humble object, main component, test boundary, REP, CCP, CRP, ADP, SDP, SAP). Guia a geração de código ou grava relatório de auditoria (somente leitura) em .arc_forge_reports/.
 license: MIT
 metadata:
   author: "Richard"
@@ -13,7 +13,7 @@ metadata:
 
 ## Quando usar
 - **Modo Construção:** Ative ao estruturar um projeto em anéis concêntricos (Clean, Hexagonal/Ports & Adapters ou Onion Architecture), isolar banco de dados/UI/frameworks, organizar pacotes por componente com visibilidade restrita, definir a fronteira de testes ou extrair fronteiras parciais (*Facade*).
-- **Modo Auditoria (Somente Leitura):** Ative ao revisar imports entre camadas, detectar vazamento de frameworks no domínio, ciclos entre componentes, testes frágeis acoplados à UI ou acoplamento prematuro, gravando em `kb-clean-architecture-report/audit.md`.
+- **Modo Auditoria (Somente Leitura):** Ative ao revisar imports entre camadas, detectar vazamento de frameworks no domínio, ciclos entre componentes, testes frágeis acoplados à UI ou acoplamento prematuro, gravando em `.arc_forge_reports/kb-clean-architecture.md`.
 - **NÃO use** para escolher padrões GoF pontuais (`kb-design-patterns`), estilos distribuídos (`kb-architecture-styles`), contratos HTTP/OpenAPI (`kb-api-contracts`), fronteiras de confiança/AuthZ (`kb-security-by-design`), composição de componentes React (`kb-frontend-architecture`) ou higiene de funções (`kb-clean-code-craft`).
 
 ## Princípios e Fundamentos
@@ -57,7 +57,7 @@ metadata:
 ### Modo Auditoria (Somente Leitura)
 1. **Leia** diretórios, imports entre módulos, camadas de domínio, testes e `Main` sem alterar arquivos.
 2. **Audite** cada item do Checklist de avaliação, listando caminho de arquivo, import infrator e severidade.
-3. **Escreva** o relatório em `kb-clean-architecture-report/audit.md` com o checklist preenchido e recomendações priorizadas.
+3. **Escreva** o relatório em `.arc_forge_reports/kb-clean-architecture.md` com o checklist preenchido e recomendações priorizadas, incluindo ao final (no arquivo e na resposta ao usuário) a tabela de totais (`Crítico | Alto | Médio | Baixo | Total de Pontos`).
 
 ## Checklist de avaliação
 - [ ] Nenhum arquivo em `Entities` ou `Use Cases` importa frameworks web, ORMs, drivers de banco ou UI, nem herda de classes do framework (Martin, cap. 22 e cap. 32).

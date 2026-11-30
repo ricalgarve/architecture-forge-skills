@@ -1,6 +1,6 @@
 ---
 name: kb-ui-design-systems
-description: Estruture Design Systems com tokens em 3 camadas (Primitive → Semantic → Component), estilos visuais (Glassmorphism, Bento Grid, Minimalismo Editorial, Dark Technical, Neobrutalismo, Soft Tactile), padrões de layout (App Shell, Master-Detail, Bento, Stepper, Canvas + HUD), descoberta interativa explicando opções ao usuário, cobertura de estados de UI, acessibilidade WCAG/teclado e ergonomia de formulários. Ative ao criar interfaces, escolher layout/estilo visual, estruturar tokens ou auditar acessibilidade e UI genérica (design system, design tokens, glassmorphism, bento grid, neobrutalism, minimalism, layout patterns, app shell, master-detail, WCAG, accessibility, UI states, microcopy). Guia a geração de código ou grava relatório de auditoria (somente leitura) em kb-ui-design-systems-report/.
+description: Estruture Design Systems com tokens em 3 camadas (Primitive → Semantic → Component), estilos visuais (Glassmorphism, Bento Grid, Minimalismo Editorial, Dark Technical, Neobrutalismo, Soft Tactile), padrões de layout (App Shell, Master-Detail, Bento, Stepper, Canvas + HUD), descoberta interativa explicando opções ao usuário, cobertura de estados de UI, acessibilidade WCAG/teclado e ergonomia de formulários. Ative ao criar interfaces, escolher layout/estilo visual, estruturar tokens ou auditar acessibilidade e UI genérica (design system, design tokens, glassmorphism, bento grid, neobrutalism, minimalism, layout patterns, app shell, master-detail, WCAG, accessibility, UI states, microcopy). Guia a geração de código ou grava relatório de auditoria (somente leitura) em .arc_forge_reports/.
 license: MIT
 metadata:
   author: "Richard"
@@ -13,7 +13,7 @@ metadata:
 
 ## Quando usar
 - **Modo Construção:** Ative (em qualquer stack frontend — React, Next.js, Angular, HTML/CSS/jQuery) ao definir arquitetura de Design Tokens (`Primitive → Semantic → Component`), escolher estilo visual e padrão de layout com o usuário, criar temas claro/escuro, especificar estados de componentes ou construir formulários acessíveis.
-- **Modo Auditoria (Somente Leitura):** Ative ao revisar UI buscando hex/px soltos fora de tokens, `div` clicável sem semântica, falta de `:focus-visible` ou `prefers-reduced-motion`, *Glassmorphism* ilegível ou sem *fallback*, ausência de estados `loading`/`empty`/`error`, formulários sem `<label>`/erro inline ou clichês visuais genéricos, gravando em `kb-ui-design-systems-report/audit.md`.
+- **Modo Auditoria (Somente Leitura):** Ative ao revisar UI buscando hex/px soltos fora de tokens, `div` clicável sem semântica, falta de `:focus-visible` ou `prefers-reduced-motion`, *Glassmorphism* ilegível ou sem *fallback*, ausência de estados `loading`/`empty`/`error`, formulários sem `<label>`/erro inline ou clichês visuais genéricos, gravando em `.arc_forge_reports/kb-ui-design-systems.md`.
 - **NÃO use** para arquitetura interna de estado/componentes por framework: use `kb-frontend-architecture` (React/Next.js), `kb-angular-architecture` (Angular) ou `kb-web-vanilla-jquery` (HTML5/Vanilla JS/jQuery).
 
 ## Princípios e Fundamentos
@@ -64,7 +64,7 @@ metadata:
 ### Modo Auditoria (Somente Leitura)
 1. **Leia** folhas de estilo, configurações de tema, layouts, componentes interativos e formulários sem alterar arquivos.
 2. **Audite** cada item do Checklist de avaliação, reportando `arquivo:linha`, impacto de acessibilidade/UX/performance e correção recomendada.
-3. **Escreva** o relatório em `kb-ui-design-systems-report/audit.md` com o checklist preenchido e prioridades ordenadas.
+3. **Escreva** o relatório em `.arc_forge_reports/kb-ui-design-systems.md` com o checklist preenchido e prioridades ordenadas, incluindo ao final (no arquivo e na resposta ao usuário) a tabela de totais (`Crítico | Alto | Médio | Baixo | Total de Pontos`).
 
 ## Checklist de avaliação
 - [ ] Tokens visuais estão organizados em 3 camadas (*Primitive → Semantic → Component*) com suporte a tema sem duplicação (`design-system`).

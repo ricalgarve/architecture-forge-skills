@@ -1,6 +1,6 @@
 ---
 name: kb-architect-decisions
-description: Formalize decisões arquiteturais com ADRs, derive características explícitas e implícitas objetivas, garanta rastreabilidade de NFRs, conduza análises de risco (Risk Storming) e trade-offs e aplique liderança elástica de equipe. Ative ao registrar ADRs, avaliar riscos/características ou auditar decisões implícitas e anti-padrões de governança (ADR, architecture decision records, NFR, trade-offs, architecture characteristics, risk storming, fitness functions, 4 Cs, diagramming, governance). Guia a geração de código ou grava relatório de auditoria (somente leitura) em kb-architect-decisions-report/.
+description: Formalize decisões arquiteturais com ADRs, derive características explícitas e implícitas objetivas, garanta rastreabilidade de NFRs, conduza análises de risco (Risk Storming) e trade-offs e aplique liderança elástica de equipe. Ative ao registrar ADRs, avaliar riscos/características ou auditar decisões implícitas e anti-padrões de governança (ADR, architecture decision records, NFR, trade-offs, architecture characteristics, risk storming, fitness functions, 4 Cs, diagramming, governance). Guia a geração de código ou grava relatório de auditoria (somente leitura) em .arc_forge_reports/.
 license: MIT
 metadata:
   author: "Richard"
@@ -13,7 +13,7 @@ metadata:
 
 ## Quando usar
 - **Modo Construção:** Ative ao redigir *Architecture Decision Records (ADRs)*, traduzir metas de negócio e restrições implícitas em características arquiteturais mensuráveis, rastrear requisitos não-funcionais (NFRs/SLAs) a componentes e ADRs, conduzir *Risk Storming* ou criar diagramas consistentes.
-- **Modo Auditoria (Somente Leitura):** Ative ao revisar ADRs existentes, detectar decisões implícitas sem justificativa, riscos não mapeados ou anti-padrões (*Groundhog Day*, *Covering Your Assets*, *Email-Driven Architecture*, *Frozen Caveman*), gravando em `kb-architect-decisions-report/audit.md`.
+- **Modo Auditoria (Somente Leitura):** Ative ao revisar ADRs existentes, detectar decisões implícitas sem justificativa, riscos não mapeados ou anti-padrões (*Groundhog Day*, *Covering Your Assets*, *Email-Driven Architecture*, *Frozen Caveman*), gravando em `.arc_forge_reports/kb-architect-decisions.md`.
 - **NÃO use** para implementar camadas de código (`kb-clean-architecture`), padrões GoF (`kb-design-patterns`), contratos HTTP/OpenAPI (`kb-api-contracts`) ou revisão de estilo local (`kb-clean-code-craft`).
 
 ## Princípios e Fundamentos
@@ -54,7 +54,7 @@ metadata:
 ### Modo Auditoria (Somente Leitura)
 1. **Leia** pasta de ADRs, diagramas e docs de arquitetura sem alterar arquivos.
 2. **Audite** cada item do Checklist, sinalizando decisões órfãs, NFRs sem cobertura, riscos não avaliados, falta de trade-offs ou anti-padrões de governança.
-3. **Escreva** o relatório em `kb-architect-decisions-report/audit.md` com o checklist preenchido e lacunas priorizadas.
+3. **Escreva** o relatório em `.arc_forge_reports/kb-architect-decisions.md` com o checklist preenchido e lacunas priorizadas, incluindo ao final (no arquivo e na resposta ao usuário) a tabela de totais (`Crítico | Alto | Médio | Baixo | Total de Pontos`).
 
 ## Checklist de avaliação
 - [ ] Decisões arquiteturalmente significativas têm ADR próprio com Status, Contexto, Decisão e Consequências (Richards & Ford, cap. 19).

@@ -1,6 +1,6 @@
 ---
 name: kb-design-patterns
-description: Selecione e implemente padrões de projeto GoF (criacionais, estruturais e comportamentais) privilegiando composição caixa-preta sobre herança e encapsulamento do que varia. Ative ao projetar extensibilidade de objetos, criar Facades sobre subsistemas ou auditar abuso de herança e padrões sem justificativa (design patterns, GoF, facade, factory, builder, strategy, adapter, decorator, proxy, composite, bridge, chain of responsibility, command, mediator, state, observer, template method, composition). Guia a geração de código ou grava relatório de auditoria (somente leitura) em kb-design-patterns-report/.
+description: Selecione e implemente padrões de projeto GoF (criacionais, estruturais e comportamentais) privilegiando composição caixa-preta sobre herança e encapsulamento do que varia. Ative ao projetar extensibilidade de objetos, criar Facades sobre subsistemas ou auditar abuso de herança e padrões sem justificativa (design patterns, GoF, facade, factory, builder, strategy, adapter, decorator, proxy, composite, bridge, chain of responsibility, command, mediator, state, observer, template method, composition). Guia a geração de código ou grava relatório de auditoria (somente leitura) em .arc_forge_reports/.
 license: MIT
 metadata:
   author: "Richard"
@@ -13,7 +13,7 @@ metadata:
 
 ## Quando usar
 - **Modo Construção:** Ative ao encapsular algoritmos variáveis, desacoplar criação de objetos, simplificar subsistemas complexos com *Facade*, adaptar interfaces incompatíveis, montar pipelines (*Chain of Responsibility* / *Command*) ou compor responsabilidades em runtime.
-- **Modo Auditoria (Somente Leitura):** Ative ao revisar hierarquias profundas de herança, `switch/if` crescentes por tipo, malhas N×N entre componentes, Singletons globais ou *over-engineering* de padrões, gravando em `kb-design-patterns-report/audit.md`.
+- **Modo Auditoria (Somente Leitura):** Ative ao revisar hierarquias profundas de herança, `switch/if` crescentes por tipo, malhas N×N entre componentes, Singletons globais ou *over-engineering* de padrões, gravando em `.arc_forge_reports/kb-design-patterns.md`.
 - **NÃO use** para fronteiras arquiteturais entre camadas (`kb-clean-architecture`), estilos distribuídos (`kb-architecture-styles`), padrões web/persistência corporativa (`kb-enterprise-patterns`) ou módulos profundos (`kb-module-design`).
 
 ## Princípios e Fundamentos
@@ -66,7 +66,7 @@ metadata:
 ### Modo Auditoria (Somente Leitura)
 1. **Leia** hierarquias de herança, fábricas, condicionais por tipo e usos de padrões GoF sem alterar arquivos.
 2. **Audite** cada item do Checklist de avaliação, sinalizando ausência de encapsulamento e *over-engineering*.
-3. **Escreva** o relatório em `kb-design-patterns-report/audit.md` com o checklist preenchido e plano de refatoração.
+3. **Escreva** o relatório em `.arc_forge_reports/kb-design-patterns.md` com o checklist preenchido e plano de refatoração, incluindo ao final (no arquivo e na resposta ao usuário) a tabela de totais (`Crítico | Alto | Médio | Baixo | Total de Pontos`).
 
 ## Checklist de avaliação
 - [ ] Clientes dependem de interfaces/contratos estáveis em vez de classes concretas quando há variação real (Gamma et al., cap. 1).
