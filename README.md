@@ -51,10 +51,20 @@ O `update` compara o SHA-256 atual de cada arquivo com `.arc_forge/manifest.json
 
 ---
 
-## Uso no dia a dia
+## Uso
 
-- **Projetos novos ou revisões amplas:** invoque `arc-guide` no chat do seu agente (ex.: *"Use `arc-guide` para auditar a arquitetura e segurança deste backend"*).
-- **Tarefas pontuais:** acione diretamente o skill do domínio (ex.: `kb-clean-architecture`, `kb-design-patterns`, `kb-api-contracts`, `kb-frontend-architecture`, `kb-engineering-discipline`).
+No chat do seu agente de IA, ative o orquestrador:
+
+```text
+arc-guide
+```
+
+Ele detecta automaticamente o modo do pedido:
+
+- **Construção** — seleciona e sequencia de 2 a 4 skills `kb-*` aderentes à stack em ordem macro → micro (governança → estilo/distribuído → fronteiras/domínio/API/segurança → módulos/GoF/UI → execução/TDD) e guia a implementação com blueprints e checklists.
+- **Auditoria** — executa apenas os skills aplicáveis em modo somente leitura (`.arc_forge_reports/<skill>.md`) e consolida prioridades, arquivos gerados, conflitos e a tabela de totais em `.arc_forge_reports/audit-summary.md`.
+
+Para trabalhar um único domínio, invoque o skill diretamente (ex.: `kb-clean-architecture`, `kb-design-patterns`, `kb-frontend-architecture`) — também em Modo Dual: construção ou auditoria.
 
 ---
 
