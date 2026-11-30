@@ -1,7 +1,7 @@
 # Architecture Forge Skills
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
-[![Version](https://img.shields.io/badge/version-0.2.0-brightgreen.svg)](https://github.com/ricalgarve/architecture-forge-skills/releases)
+[![npm version](https://img.shields.io/npm/v/architecture-forge-skills.svg)](https://www.npmjs.com/package/architecture-forge-skills)
 [![Skills](https://img.shields.io/badge/skills-16%20(arc--guide%20%2B%2015%20kb--*)-purple.svg)](#as-16-skills-da-suíte)
 [![Node.js](https://img.shields.io/badge/node-%3E%3D18.17.0-339933.svg)](package.json)
 
@@ -25,8 +25,7 @@ Orquestrada por **`arc-guide`** (que seleciona de 2 a 4 skills `kb-*` aderentes 
 Na raiz do projeto que você deseja construir ou auditar:
 
 ```bash
-# Direto via GitHub (sem precisar publicar no npm)
-npx github:ricalgarve/architecture-forge-skills install
+npx architecture-forge-skills install
 ```
 
 <details>
@@ -34,18 +33,21 @@ npx github:ricalgarve/architecture-forge-skills install
 
 ```bash
 # Instalação não-interativa para todas as engines detectadas
-npx github:ricalgarve/architecture-forge-skills install --all
+npx architecture-forge-skills install --all
 
 # Engines específicas (ex.: codex, claude-code, cursor, antigravity)
-npx github:ricalgarve/architecture-forge-skills install --engine=codex,claude-code
+npx architecture-forge-skills install --engine=codex,claude-code
 
 # Subconjunto específico de skills
-npx github:ricalgarve/architecture-forge-skills install --skills=arc-guide,kb-clean-architecture,kb-design-patterns
+npx architecture-forge-skills install --skills=arc-guide,kb-clean-architecture,kb-design-patterns
+
+# Instalação direta via GitHub (alternativa ao npm)
+npx github:ricalgarve/architecture-forge-skills install
 
 # Manutenção
-npx github:ricalgarve/architecture-forge-skills update      # atualiza apenas arquivos não editados por você
-npx github:ricalgarve/architecture-forge-skills status      # mostra engines, versão e skills instalados
-npx github:ricalgarve/architecture-forge-skills uninstall   # remove apenas o que o instalador criou
+npx architecture-forge-skills update      # atualiza apenas arquivos não editados por você
+npx architecture-forge-skills status      # mostra engines, versão e skills instalados
+npx architecture-forge-skills uninstall   # remove apenas o que o instalador criou
 ```
 
 </details>
